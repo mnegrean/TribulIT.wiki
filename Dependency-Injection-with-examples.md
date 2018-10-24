@@ -4,7 +4,7 @@
 
 The term “dependency injection” might seem highly capricious at first sight, but in fact it refers to a simple concept that was first introduced by Martin Fowler in an article published on his website in the year 2004. (The article can still be found [here](http://martinfowler.com/articles/injection.html)).
 
-Dependency injection is often associated with Ioc (inversion of control). Once more an extravagant term that describes a simple concept: a class should not be responsible of creating its own dependencies and those dependencies should be manageded from outside the class.
+Dependency injection is often associated with Ioc (inversion of control). Once more an extravagant term that describes a simple concept: a class should not be responsible of creating its own dependencies and those dependencies should be managed from outside the class.
 
 All that dependency injection implies is that a class should have the fields injected from the outside. The management of those fields is delegated to something else (like another service class of a framework). In this way the initial class has fewer responsibilities and the code is much more readable (or as the pretentious would say the cohesion principle is respected). To have a better understanding of what we are talking about, we are going to look into a code sample that is not using dependency injection. After that we will change the code in order to use dependency injection.
 
