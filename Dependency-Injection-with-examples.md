@@ -38,7 +38,7 @@ Setter injection differs from constructor injection simply because the dependenc
 
 **2.2 Interface injection**
 
-Interface injection implies using an interface in order to intermediate dependency injection. Thus all the classes that will implement the interface will be forced to implement the method through which the injection will be performed:
+Interface injection implies using an interface in order to intermediate dependency injection. Thus all the classes that will implement the interface will be forced to implement the method through which the injection will be performed (unless the interface method is declared default, java 8, right? but that's a discussion for another day):
 
 <p align="center">
 <img src="https://github.com/mnegrean/TribulIT/blob/master/images/interface-dependency-injection.jpg" alt="Interface DI">
