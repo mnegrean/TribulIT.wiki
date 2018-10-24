@@ -1,9 +1,11 @@
-## Dependency Injection (DI) prin exemple
+## Dependency Injection (DI) with examples
 
-### 1. Ce este dependency injection?
+### 1. What is dependency injection?
 
-Termenul “dependency injection” poate părea la prima vedere foarte capricios, dar de fapt se referă la un concept simplu introdus pentru prima dată de către Martin Fowler într-un articol publicat pe site-ul său în anul 2004. (Articolul poate fi găsit în întregime [aici](http://martinfowler.com/articles/injection.html)) 
-Dependency injection este foarte des asociat cu Ioc (inversion of control). Din nou un termen extravagant pentru un concept simplu: procesul de a te asigura că o clasă nu este responsabilă de crearea propriilor dependințe și că ele vor fi gestionate din exterior.
+The term “dependency injection” might seem highly capricious at first sight, but in fact it refers to a simple concept that was first introduced by Martin Fowler in an article published on his website in the year 2004. (The article can still be found [here](http://martinfowler.com/articles/injection.html)).
+
+Dependency injection is often associated with Ioc (inversion of control). Once more an extravagant term that describes a simple concept: a class should not be responsible of creating its own dependencies and those dependencies should be manageded from outside the class.
+
 Tot ce presupune dependency injection este ca unei clase să-i fie pasate atributele (sau câmpurile sau variabilele de instanță) din exterior. Se deleagă gestionarea acestor câmpuri către altceva (cum ar fi o altă clasă sau un framework). În acest mod clasa inițială are mult mai puține responsabilități și codul devine mai citibil (sau pentru pretențioși putem spune că se respectă principiul coeziunii).
 Ca să înțelegem mai ușor despre ce este vorba, o să ne uităm la un exemplu de cod fără DI pe care îl vom transforma într-un exemplu de cod care se folosește de dependency injection.
 
