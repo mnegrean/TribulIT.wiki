@@ -19,7 +19,7 @@ In the class ExampleWithoutDI we have a sample of code without dependency inject
 </p>
 
 				
-As it can be observed, the object of type Service is not created anymore inside the constructor, but it is passed as a parameter of the constructor. This means that the class using the object is not responsible of creating it anymore. The resulting code is cleaner and can be tested more easily.
+As it can be observed, the object of type Service is not created anymore inside the constructor, but it is passed as a parameter to the constructor. This means that the class using the object is not responsible of creating it anymore. The resulting code is cleaner and can be tested more easily.
 
 ### 2. Types of dependency injection
 
