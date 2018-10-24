@@ -48,12 +48,12 @@ Interface injection implies using an interface in order to intermediate dependen
 
 Dependency Injection is a simple principle. But why should it be used? What are the advantages that should determine us to use it? Among all the benefits we should note:
 * the code can be tested easier – we can inject mocked implementations of the dependencies which facilitate testing: we are not constrained by the fact that dependencies might be created inside the tested class
-* the dependencies of a module are reduced - what would have happened if everywhere in the code we would have created the Service inside the constructor (or inside the classes that use this service) and at some point we realized that we needed to change the way this service was created? Naturally we would need to update each piece of code that uses that service. By using DI we need to change the code in one place only, mainly in the area that handles the injection and dependency creation.
-* the code becomes much more readable because the classes responsibilities are diminished (cohesion grows). 
+* the dependencies of a module are reduced – what would have happened if everywhere in the code we would have created the Service inside the constructor (or inside the classes that use this service) and at some point we realized that we needed to change the way this service was created? Naturally we would need to update each piece of code that uses that service. By using DI we need to change the code in one place only, mainly in the area that handles the injection and dependency creation
+* the code becomes much more readable because the classes responsibilities are diminished (cohesion grows)
 
 ### 4. What are the disadvantages of Dependency Injection?
 
 Dependency injection comes at the price of some disadvantages such as:
-*code becomes more complex – most of the times because the number of classes will grow as a side effect of diminishing the responsibilities of each class. Anyway this "disadvantage" is debatable: 10 simple classes should be less complex than 5 huge classes.
+*code becomes more complex – most of the times because the number of classes will grow as a side effect of diminishing the responsibilities of each class. Anyway this "disadvantage" is debatable: 10 simple classes should be less complex than 5 huge classes
 * if we choose to implement DI using a framework (Guice, Spring, etc.) the code becomes dependent on the framework (more generally: the code becomes dependent on the way we choose to implement DI)
-* also in the context of using a DI framework - one of the most used methods of implementing DI - we are forced to remain consistent over the whole project and to not break the dependency chain. If we don't respect this there might appear issues at runtime (more examples in a future article).
+* also in the context of using a DI framework – one of the most used methods of implementing DI – we are forced to remain consistent over the whole project and to not break the dependency chain. If we don't respect this there might appear issues at runtime (more examples in a future article)
