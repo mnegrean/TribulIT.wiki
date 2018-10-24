@@ -19,24 +19,24 @@ In the class ExampleWithoutDI we have a sample of code without dependency inject
 </p>
 
 				
-As it can be observed, the object of type Service is not created anymore inside the constructor, but it is passed as a parameter of the constructor. This means that the class using the object is not anymore responsible of creating it. The resulting code is cleaner and can be tested more easily.
+As it can be observed, the object of type Service is not created anymore inside the constructor, but it is passed as a parameter of the constructor. This means that the class using the object is not responsible of creating it anymore. The resulting code is cleaner and can be tested more easily.
 
 ### 2. Types of dependency injection
 
-Există mai multe moduri prin care se poate implementa dependency injection. Cele mai utilizate 3 metode sunt:
-Injectare în constructor (deja am văzut acest tip în exemplul de mai sus)
-Injectare în setter
-Injectare prin interfață
+There are more ways in which dependency injection can be implemented. Some of the most used methods are:
+* constructor injection (already presented in the above examples)
+* setter injection
+* interface injection
 
-**2.1 Injectare în setter**
+**2.1 Setter injection**
 
-Injectarea în setter se deosebește de injectarea în constructor prin simplul fapt că dependințele vor fi transmise ca parametru unei metode de tip setter și nu constructorului:
+Setter injection differs from constructor injection simply because the dependencies are going to be passed as parameters to a setter type method instead of the constructor:
 
 <p align="center">
 <img src="https://github.com/mnegrean/TribulIT/blob/master/images/setter-dependency-injection.jpg" alt="Setter DI">
 </p>
 
-**2.2 Injectarea prin interfață**
+**2.2 Interface injection**
 
 Injectarea prin interfață presupune folosirea unei interfețe pentru a intermedia dependency injection. Astfel toate clasele concrete care vor implementa interfața vor fi nevoite să implementeze și metoda prin care se va face injectarea propriu zisă:
 
