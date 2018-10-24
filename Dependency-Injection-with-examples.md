@@ -38,22 +38,22 @@ Setter injection differs from constructor injection simply because the dependenc
 
 **2.2 Interface injection**
 
-Injectarea prin interfață presupune folosirea unei interfețe pentru a intermedia dependency injection. Astfel toate clasele concrete care vor implementa interfața vor fi nevoite să implementeze și metoda prin care se va face injectarea propriu zisă:
+Interface injection implies using an interface in order to intermediate dependency injection. Thus all the classes that will implement the interface will be forced to implement the method through which the injection will be performed:
 
 <p align="center">
 <img src="https://github.com/mnegrean/TribulIT/blob/master/images/interface-dependency-injection.jpg" alt="Interface DI">
 </p>
 
-### 3. De ce să folosești Dependency Injection?
+### 3. Why should Dependency Injection be used?
 
-Dependency Injection este un principiu simplu. Dar de ce să îl folosim? Care ar fi avantajele care să ne determine să folosim dependency injection? Printre beneficii amintim:
-codul devine mai ușor de testat – putem injecta implementări mock-uite ale dependințelor care să faciliteze testarea: nu suntem constrânși de faptul că dependința se creează în interiorul clasei testate
-dependințele unui modul sunt reduse – ce s-ar fi întâmplat dacă peste tot prin cod am fi folosit crearea Service în constructor (sau în interiorul claselor care folosesc acest serviciu) și ar fi trebuit să schimbăm modul de instanțiere? Ar fi trebuit să schimbăm peste tot prin cod. Folosind DI putem modifica într-un singur loc: în locul unde se gestionează injectarea și crearea dependințelor
-codul devine mai citibil – responsabilitățile claselor fiind diminuate (crește coeziunea)
+Dependency Injection is a simple principle. But why should it be used? What are the advantages that should determine us to use it? Among all the benefits we should note:
+* the code can be tested easier – we can inject mocked implementations of the dependencies which facilitate testing: we are not constrained by the fact that dependencies might be created inside the tested class
+* the dependencies of a module are reduced - what would have happened if everywhere in the code we would have created the Service inside the constructor (or inside the classes that use this service) and at some point we realized that we needed to change the way this service was created? Naturally we would need to update each piece of code that uses that service. By using DI we need to change the code in one place only, mainly in the area that handles the injection and dependency creation.
+* the code becomes much more readable because the classes responsibilities are diminished (cohesion grows). 
 
-### 4. Care ar fi dezavantajele Dependency Injection?
+### 4. What are the disadvantages of Dependency Injection?
 
-Dependency injection vine cu prețul unor dezavantaje cum ar fi:
-codul devine mai complex – de cele mai multe ori prin creșterea numărului de clase ca rezultat al diminuării responsabilităților fiecărei clase. Oricum acest ”dezavantaj” poate fi dezbătut: 10 clase simple ar trebui să fie mai puțin complexe decât 5 clase imense
-în cazul în care implementăm DI folosind un framework (Guice, Spring, etc.) codul devine dependent de acel framework (sau de modul în care decidem să implementăm DI)	
-tot în contextul folosirii unui framework  – una din cele mai întâlnite metode de implementare a DI – suntem obligați să fim consistenți în tot proiectul și să nu rupem lanțul de dependințe. În cazul în care nu respectăm asta, o să avem probleme foarte mari la runtime. (Mai multe detalii și exemple vor urma într-un articol viitor).
+Dependency injection comes at the price of some disadvantages such as:
+*code becomes more complex – most of the times because the number of classes will grow as a side effect of diminishing the responsibilities of each class. Anyway this "disadvantage" is debatable: 10 simple classes should be less complex than 5 huge classes.
+* if we choose to implement DI using a framework (Guice, Spring, etc.) the code becomes dependent on the framework (more generally: the code becomes dependent on the way we choose to implement DI)
+* also in the context of using a DI framework - one of the most used methods of implementing DI - we are forced to remain consistent over the whole project and to not break the dependency chain. If we don't respect this there might appear issues at runtime (more examples in a future article).
