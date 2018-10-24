@@ -6,23 +6,22 @@ The term “dependency injection” might seem highly capricious at first sight,
 
 Dependency injection is often associated with Ioc (inversion of control). Once more an extravagant term that describes a simple concept: a class should not be responsible of creating its own dependencies and those dependencies should be manageded from outside the class.
 
-Tot ce presupune dependency injection este ca unei clase să-i fie pasate atributele (sau câmpurile sau variabilele de instanță) din exterior. Se deleagă gestionarea acestor câmpuri către altceva (cum ar fi o altă clasă sau un framework). În acest mod clasa inițială are mult mai puține responsabilități și codul devine mai citibil (sau pentru pretențioși putem spune că se respectă principiul coeziunii).
-Ca să înțelegem mai ușor despre ce este vorba, o să ne uităm la un exemplu de cod fără DI pe care îl vom transforma într-un exemplu de cod care se folosește de dependency injection.
+All that dependency injection implies is that a class should have the fields injected from the outside. The management of those fields is delegated to something else (like another service class of a framework). In this way the initial class has fewer responsibilities and the code is much more readable (or as the pretentious would say the cohesion principle is respected). To have a better understanding of what we are talking about, we are going to look into a code sample that is not using dependency injection. After that we will change the code in order to use dependency injection.
 
 <p align="center">
 <img src="https://github.com/mnegrean/TribulIT/blob/master/images/no-dependency-injection.jpg" alt="Without DI">
 </p>
 
-În clasa ExampleWithoutDI avem un exemplu de cod care nu folosește dependency injection. Obiectul de tipul Service este creat în interiorul constructorului cu parametri predefiniți. Să considerăm acum exemplul de cod care folosește dependency injection:
+In the class ExampleWithoutDI we have a sample of code without dependency injection. The object of type Service is created inside the constructor with predefined parameters. Let us have a look over a code sample that uses dependency injection:
 
 <p align="center">
 <img src="https://github.com/mnegrean/TribulIT/blob/master/images/yes-dependency-injection.jpg" alt="With DI">
 </p>
 
 				
-După cum se observă, obiectul de tipul Service nu mai este creat în interiorul constructorului, ci este doar pasat ca parametru în constructor. Asta înseamnă că responsabilitatea creării obiectului nu mai este a clasei care îl folosește. Codul rezultat este mai curat și poate fi testat mult mai ușor.
+As it can be observed, the object of type Service is not created anymore inside the constructor, but it is passed as a parameter of the constructor. This means that the class using the object is not anymore responsible of creating it. The resulting code is cleaner and can be tested more easily.
 
-### 2. Tipuri de dependency injection
+### 2. Types of dependency injection
 
 Există mai multe moduri prin care se poate implementa dependency injection. Cele mai utilizate 3 metode sunt:
 Injectare în constructor (deja am văzut acest tip în exemplul de mai sus)
