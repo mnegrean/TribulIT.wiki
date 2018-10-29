@@ -35,30 +35,41 @@ The service `PhysicsGradingService` is implemented in an analogous manner to the
 
 ### 2. But how does it actually work?
 
-Pentru a realiza dependency injection prin Spring framework doar folosirea adnotării @Autowired nu este suficientă. Trebuie de asemenea să configurăm clasele pe care le vrem injectate ca bean-uri. Un bean este un obiect a cărui gestionare se deleagă framework-ului Spring. Toate Spring bean-urile ”trăiesc” într-un container, denumit și application-context. Cu alte cuvinte nu vom fi responsabili de instanțierea obiectelor; Spring se va ocupa de asta. Noi nu vom instanția niciun bean, adică nu vom scrie cod de genul - new ServiceManager(). 
-Autowiring-ul se întâmplă în două etape:
-identificarea tuturor bean-urilor, instanțierea lor și maparea tuturor injectărilor necesare
-injectarea tuturor bean-urilor în locurile marcate cu @Autowired
+In order to implement dependency injection using Spring it's not enough to only use the `@Autowired` annotation. We must also configure the classes that we want to be injected as _beans_. A bean is nothing but an object that is managed by the Spring framework. All the beans "live" within a container which is also called the _application context_. In other words, we will not be responsible of creating the objects: Spring will manage this. We won't create any bean; this means that we won't write code similar to: `new StudentManager()`. 
 
-2.1 Cum ”știe” Spring unde să injecteze fiecare bean?
-În primul rând, Spring se ”uită” la tipul fiecărui bean. Dacă avem un singur bean de tipul ServiceManager atunci totul este clar. În cazul în care se găsește un atribut marcat ca @Autowired care are acest tip, Spring va injecta bean-ul creat în primul pas. În cazul în care nu avem un bean cu acest tip sau avem două bean-uri cu acest tip se va arunca o excepție.
-Putem totuși să definim mai multe bean-uri cu același tip diferențiindu-le folosind un id (sau adnotarea @Qualifier). Așa cum se observă în clasa StudentManager putem avea două bean-uri cu același tip – GradingService – atât timp cât specificăm implementarea pe care o vrem injectată în fiecare atribut prin nume: mathGradingService sau physicsGradingService. 
-Această mapare dintre id și nume cât și alte configurări necesare se vor face într-un fișier xml citit de Spring: application-contep-context]
+The autowiring happens in two steps:
+* identifying all the beans, creating the objects and mapping all the necessary injections
+* injecting all the beans in the places marked with `@Autowired`
 
-În acest fișier am specificat două bean-uri: mathGradingService și physicsGradingService, fiecare fiind definit alături de clasa lor concretă. De asemenea am declarat și că vrem ca Spring să scaneze pachetul ro.tribulit și să înregistreze toate clasele care sunt adnotate ca @Service, @Component, @Repository sau alte adnotări specifice din Spring ca bean-uri. Astfel nu este necesar să configurăm în fișierul xml toate bean-urile: putem folosi și adnotări la nivelul clasei (așa cum observăm în StudentRepository și StudentManager) 
-De asemenea, prin specificarea că vrem ca Spring să scaneze pachetul ro.tribulit pentru bean-uri (folosind tag-ul <context:component-scan>), se activează implicit și mecanismul de autowiring. Adnotarea @Autowired nu ar funcționa dacă nu am avea această configurare. 
+**2.1 How does Spring "know" where to inject each bean?**
 
-2.2 Cum funcționează @Autowired?
-Așa cum am observat în exemplele de cod, am folosit adnotarea @Autorired pentru atribute private și în clase care nu au setter pentru acele atribute. Cum poate Spring să injecteze o implementare într-un atribut private?
-Spring folosește reflection pentru asta. Mai exact obține acces la atributele private folosind metoda aceasta din Java Reflection API, iar apoi injectează pur și simplu bean-urile corespunzătoare fiecărui câmp.
+First of all, Spring checks the type of each bean. If we only have one bean of type `StudentManager` then everything is clear: in case Spring finds a field marked as `@Autowired` that has this type then it injects the bean that was created at the first step. In case there isn't any bean of this type or there are two or more beans of this type, an exception will be thrown at runtime. 
+
+However, we can define more beans of the same type but we need to differentiate them using an id (or the `@Qualifier` annotation). As we can see in the class `StudentManager` we can have two beans of the same type – `GradingService` – as long as we specify the implementation that we want to be injected in each field through _name_: `mathGradingService` or `physicsGradingService`.
+
+This mapping between the _id_ and _name_ as well as other necessary configurations are done inside an xml file read by Spring: `application-context.xml`:
+
+<p align="center">
+<img src="https://github.com/mnegrean/TribulIT/blob/master/images/dependency-injection-spring/app-context.jpg" alt="application-context">
+</p>
+
+In this file there are two beans specified: `mathGradingService` and `physicsGradingService`, each one of them being defined alongside their concrete implementation. We have also declared that we want Spring to scan the `ro.tribulit` package and register each class annotated as `@Service`, `@Component`, `@Repository` or other Spring specific annotations as beans. In this way there is not necessary to define all the beans in the xml file: we can also use class level annotations (as being used in `StudentRepository` and `StudentManager`).
+Likewise, by specifying that we want Spring to scan the `ro.tribulit` package for beans (using the tag `<context:component-scan>`) the autowiring mechanism is implicitly activated. The `@Autowired` annotation would not work without this configuration.
+
+**2.2 How does `@Autowired` work?**
+
+As we have already seen in the code samples, we used the `@Autowired` annotation for private fields and also in classes that do not have setters for this fields. How can Spring inject an implementation in a private field? The answer is that Spring uses _reflection_ for this. More exactly it gets access to the private fields using [this](http://docs.oracle.com/javase/8/docs/api/java/lang/reflect/AccessibleObject.html#setAccessible-boolean-) method from the Java Reflection API and then simply injects in each field the corresponding bean.
 
 
+### 3. What happens if I want to create instances of beans myself?
 
-3. Ce se întâmplă dacă inițializez bean-urile ”de mână”?
+In other words, what would happen if I would still like to create objects using `new`? To find out, let's assume that we change the code inside `StudentManager` in the following way:
 
-Cu alte cuvinte, ce s-ar întâmpla dacă am crea obiecte folosind new? Presupunem că modifică codul din ServiceManager în felul următor:
-Inițializez mathGradingService și physicsGradingService în constructor
+<p align="center">
+<img src="https://github.com/mnegrean/TribulIT/blob/master/images/dependency-injection-spring/manual-instance-creation.png" alt="StudentManager">
+</p>
 
-Acum aplicația noastră nu mai este funcțională și cel mai probabil vom primi NullPointerException când vom încerca să rulăm codul. De ce?
-În momentul acesta am rupt ”lanțul” de dependency injection prin instanțierea manuală a unor atribute. În clasa StudentManager vom folosi versiunile create de noi ale mathGradingService și physicsGradingService, și nu cele injectate de Spring. În metoda MathGradingService#gradeStudent() se folosește atributul injectat de tipul StudentRepository. Dar, dat fiind că instanța mathGradingService creată anterior nu mai este cea gestionată de Spring, înseamnă că injectarea studentRepository nu s-a mai produs, lăsând atributul null.
-Codul complet poate fi găsit aici: https://github.com/mnegrean/TribulIT/tree/master/dependency-injection-spring 
+Now, our mini app is not working anymore and most probably we will get a `NullPointerException` when we try to run the code. But why?
+At this moment we have broken the dependency _chain_ by manually creating instances for beans. The `StudentManager` class will now use the versions of `mathGradingService` and `physicsGradingService` that we have created and not the versions injected by Spring. If we go further on the chain we observe that the method `MathGradingService#gradeStudent()` uses the `StudentRepository` field that should have been injected by Spring. But the `mathGradingService` instance previously created by us is not the one managed by Spring. This means that the injection of `studentRepository` has not happened anymore, hence leaving the field `null`.
+
+The complete code can be found here: https://github.com/mnegrean/TribulIT/tree/master/dependency-injection-spring 
