@@ -86,8 +86,6 @@ What happens here? By using `()` the compiler knows that the implementation `Sys
 
 There are many more usages of lambda expressions in the daily code, but that's is all folks! (for now).
 
-Ar mai fi multe aplicaţii ale expresiilor lambda in codul de zi cu zi, însă cam atât pe ziua de azi! Vom continua cu alte chestiuni interesante legate de Java 8 în următorul articol.
-
 Have a beautiful life!
 
 
