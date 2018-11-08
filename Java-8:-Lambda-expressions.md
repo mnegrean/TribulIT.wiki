@@ -4,7 +4,7 @@
 "- Well..."
 
 Let me briefly tell you some stuff of some importance.
-I'll start with one of the most revolutionary changes - _Lambda Expressions_. These "nebulas" of the language were born out of need to pass **functionality** as an argument of a method. The concept seems to be a bit difficult to grasp but let's think of that anonymous simple classes, built on top of an interface that only contains one method. How difficult and illegible is it to read such an implementation? The lambda expressions solve this problem. 
+I'll start with one of the most revolutionary changes - _Lambda Expressions_. These "nebulae" of the language were born out of need to pass **functionality** as an argument to a method. The concept seems to be a bit difficult to grasp but let's think of that anonymous simple classes, built on top of an interface that only contains one method. How difficult and illegible is it to read such an implementation? The lambda expressions solve this problem. 
 
 We will have a look over a classic case in order to exemplify the utility of lambda expressions:
 
@@ -55,36 +55,40 @@ public static void main(String[] args) {
 }
 ```
 
-Alte câteva interfeţe funcţionale: 
-Predicate<T> - responsabil pentru operaţii logice, returnând un boolean.
-Consumer<T> - responsabil pentru afisaj, returnând void.
-Function<T,R> - reprezintă o funcţie care acceptă un argument şi produce un rezultat.
-Supplier<T> - responsabil pentru operaţii de tip factory, returnând un obiect de tip T.
-UnaryOperator<T> - responsabil pentru operaţii logice, returnând un obiect de tip T.
+Examples of some other functional interfaces:
+* `Predicate<T>` - responsible with logical operations, returning a boolean
+* `Consumer<T>` - responsible with display, returning void
+* `Function<T,R>` - represents a function that accepts and argument and produces a result
+* `Supplier<T>` - responsible with operations of type factory, returning an object of type T
+* `UnaryOperator<T>` - responsible with logical operations, returning an object of type T
 
+Since we live in a world of shock phrases and click-bait: **Incredible!!! The threads will never be the same again!!!**
 
-Fiindcă încă trăim intr-o lume a frazelor ŞOC: INCREDIBIL!!!! Thread-urile nu vor mai fi niciodată la fel!!!
+Let's have a look at how threads are created before and after Java 8:
 
-Mai jos puteţi remarca iniţializarea unui thread pre şi post JAVA 8:
-
-// pre Java8
+```
+// before Java 8
 Thread myThread = new Thread(new Runnable() {
     @Override
     public void run(){
-        System.out.println("Merge firu'");
+        System.out.println("Thread workin'");
     }
 });
- myThread.start();
+myThread.start();
+```
 
-//post Java8
-new Thread(() -> System.out.println("Merge firu'")).start();
+```
+//after Java 8
+new Thread(() -> System.out.println("Thread workin'")).start();
+```
 
+What happens here? By using `()` the compiler knows that the implementation `System.out.println("Thread workin'")` corresponds to the single method of the interface `Runnable` which does not have any parameter at all: `run()`. How does the compiler create the link between `()` and Runnable? Simple. A thread needs a `Runnable` when creating its instance.
 
-Ce se întâmplă de fapt aici? Prin folosirea "()", compilatorului îi este adus la cunoştinţă că implementarea  "System.out.println("Merge firu'");" îi corespunde metodei interfeţei Runnable care nu are nici un parametru şi anume: "run()". Cum face compilatorul legătura între "()" şi Runnable? Simplu, prin prisma faptului că un Thread are nevoie de un Runnable in momentul creării.
+There are many more usages of lambda expressions in the daily code, but that's is all folks! (for now).
 
 Ar mai fi multe aplicaţii ale expresiilor lambda in codul de zi cu zi, însă cam atât pe ziua de azi! Vom continua cu alte chestiuni interesante legate de Java 8 în următorul articol.
 
-O viaţă frumoasă!
+Have a beautiful life!
 
 
 
