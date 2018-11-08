@@ -1,49 +1,59 @@
-JAVA 8 - EXPRESII LAMBDA
+## Java 8 - Lambda Expressions
 
-" - Ce ştii tu despre Java 8?"  
-"- Păăăăi..."
-Hai că-ţi povestesc eu pe scurt câteva chestiuni de o oarecare importanţă. 
-Voi începe cu una dintre cele mai revoluţionare schimbări - Expresiile Lambda. Aceste "nebuloase" ale limbajului au luat naştere din nevoia de a pasa FUNCŢIONALITATE drept argument unei metode. Conceptul sună oarecum dificil, dar haideţi să ne gândim la clasele acelea anonime simple de tot, construite pe baza unei interfeţe care conţine o singura metodă. Cât de dificil şi nelizibil e să citești o astfel de implementare? Expresiile lambda vin cu o soluţie pentru această problemă.
-Vom trata un caz clasic pentru a exmplifica utilitatea expresiilor lambda: 
+"- What do you know about Java 8?"  
+"- Well..."
+
+Let me briefly tell you some stuff of some importance.
+I'll start with one of the most revolutionary changes - _Lambda Expressions_. These "nebulas" of the language were born out of need to pass **functionality** as an argument of a method. The concept seems to be a bit difficult to grasp but let's think of that anonymous simple classes, built on top of an interface that only contains one method. How difficult and illegible is it to read such an implementation? The lambda expressions solve this problem. 
+
+We will have a look over a classic case in order to exemplify the utility of lambda expressions:
+
+
+```
 package java.awt.event;
-   import java.util.EventListener;
+import java.util.EventListener;
     
-   public interface ActionListener extends EventListener {
+public interface ActionListener extends EventListener {
        
-   public void actionPerformed(ActionEvent e);
-   
-   }
+    public void actionPerformed(ActionEvent e);
+}
+```
 
-Acest action listener este o interfaţă care conţine o singură metodă, fapt care îi aduce denumirea (conform JAVA SE8) de interfaţă funcţională. In fragmentul de cod următor vom folosi acest action listener pentru a oferi comportament customizat unui JButton ajutându-ne de suportul oferit de expresiile lambda:
+This action listener is an interface that contains only one method. In Java 8, an interface that only has one method is called a **functional interface**. In the following code sample we will use this action listener to customize a `JButton` using lambda expressions:
 
+```
 public class ButtonAction {
     JButton myLovelyButton;
 
     public ButtonAction() {
         myLovelyButton = new JButton("Button");
         myLovelyButton.addActionListener(
-                ae -> System.out.println("Apăsat-ai butonul")
+                ae -> System.out.println("You have pressed the button")
         );
     }
 }
+```
 
-Pentru acest caz, compilatorul "înţelege" că action listener-ul are doar o singură metodă şi că această metodă primeşte doar un parametru. Astfel, decide că "ae" este de fapt, o referinţă de tip "ActionEvent".  Apăsarea acestui buton intr-o interfaţă grafică ar crea o intrare de tipul "Apăsat-ai butonul" in consola aplicaţiei.
+In this case, the compiler _understands_ that the action listener only has one method and this method has one parameter. Thus it decides that `ae` is in fact a reference of type `ActionEvent`. Pressing this button in a graphical user interface would output the message _You have pressed the button_ in the console.
 
-"- Ok, ok... dar care-i faza cu săgeţica?"
+"- Ok, ok... but what's the deal with the _arrow_?"
 
-Ei bine, operatorul "->" face parte din sintaxa expresiei lambda. El este practic separatorul dintre Lista de Argumente a unei expresii lambda şi Implementarea efectivă:
+Well, the operator "->" is part of the syntax of the lambda expression. It is the separator between the arguments list of a lambda expression and the actual implementation.
 
-Lista de Argumente -> Corpul metodei
+`List of arguments -> method body`
 
-în urmatorul exemplu ne vom folosi de o altă interfaţă funcţională deja exisentă in Java şi anume: "BinaryOperator". Această interfaţă ne permite sa utilizăm expresiile lambda in scopul efectuarii de computaţii matematice. Fragmentul de mai jos exemplifică modul in care funcţionalitate propriu-zisă îi este injectata unui "adder". De aici și menirea caracteristică expresiilor lambda: "injectare de cod".
 
+In the following example we will use another functional interface that already exists in Java: `BinaryOperator`. This interface allows us to use the lambda expressions with the purpose of performing mathematical operations. The code sample below exemplifies how the actual functionality is injected to an `adder`. One of the purposes for which the lambda expressions were designed is to _inject code_.
+
+```
 public static void main(String[] args) {
-        int x = 1;
-        int y = 2;     
+    int x = 1;
+    int y = 2;     
    
-        BinaryOperator<Integer> adder = (a, b) -> a + b;       
-        System.out.println("Suma ar fi: " + adder.apply(x,y));
-    }
+    BinaryOperator<Integer> adder = (a, b) -> a + b;       
+    System.out.println("The sum should be: " + adder.apply(x,y));
+}
+```
 
 Alte câteva interfeţe funcţionale: 
 Predicate<T> - responsabil pentru operaţii logice, returnând un boolean.
