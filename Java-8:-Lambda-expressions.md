@@ -38,7 +38,7 @@ In this case, the compiler _understands_ that the action listener only has one m
 
 "- Ok, ok... but what's the deal with the _arrow_?"
 
-Well, the operator "->" is part of the syntax of the lambda expression. It is the separator between the arguments list of a lambda expression and the actual implementation.
+Well, the operator `->` is part of the syntax of the lambda expression. It is the separator between the arguments list of a lambda expression and the actual implementation.
 
 `List of arguments -> method body`
 
@@ -58,7 +58,7 @@ public static void main(String[] args) {
 Examples of some other functional interfaces:
 * `Predicate<T>` - responsible with logical operations, returning a boolean
 * `Consumer<T>` - responsible with display, returning void
-* `Function<T,R>` - represents a function that accepts and argument and produces a result
+* `Function<T,R>` - represents a function that accepts an argument and produces a result
 * `Supplier<T>` - responsible with operations of type factory, returning an object of type T
 * `UnaryOperator<T>` - responsible with logical operations, returning an object of type T
 
