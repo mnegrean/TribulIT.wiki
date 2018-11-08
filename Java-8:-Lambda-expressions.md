@@ -64,7 +64,7 @@ Examples of some other functional interfaces:
 
 Since we live in a world of shock phrases and click-bait: **Incredible!!! The threads will never be the same again!!!**
 
-Let's have a look at how threads are created before and after Java 8:
+Let's have a look at how threads were created before and after Java 8:
 
 ```
 // before Java 8
