@@ -34,66 +34,66 @@ One of the most useful shortcuts introduced in Intellij 14: it performs a search
 <img src="https://github.com/mnegrean/TribulIT/blob/master/images/intellij-shortcuts/shift-shift.jpg" alt="Shift Shift">
 </p>
 
+### 2. Ctrl + N
+
+Searches and quickly opens a class from the project.
+
+### 3. Ctrl + Shift + N
+
+Searches and quickly opens any file of the project (not just classes).
+
+### 4. Alt + Enter
+
+Shows the list of possible actions that Intellij can perform in the given context. For example, if we use some class that hasn't been imported yet, this shortcut will display the option to automatically import the class. If we call a method that hasn't been created yet, we can use this shortcut to tell Intellij to create the method for us.
+
+### 5. Ctrl + Shift + F
+
+Text search throughout the project. It can be customized by specifying exactly the path where we need to search; also we can specify for the search to be case sensitive/insensitive or we can use a regex to search.
+
+### 6. Ctrl + D
+Duplicates the current line or current selection.
+
+### 7. Ctrl + Y
+Deletes the current line or current selection.
+
+### 8. Ctrl + P
+Displays the argument list (type + name) for a method call:
+
+<p align="center">
+<img src="https://github.com/mnegrean/TribulIT/blob/master/images/intellij-shortcuts/ctrl-p.jpg" alt="Ctrl P">
+</p>
+
+### 9. Ctrl + Q
+Displays the documentation for the variable or method on which the cursor is placed:
+
+<p align="center">
+<img src="https://github.com/mnegrean/TribulIT/blob/master/images/intellij-shortcuts/ctrl-q.jpg" alt="Ctrl Q">
+</p>
+
+### 10. Ctrl + f12
+Search among the current class members (fields, methods or inner classes):
+
+<p align="center">
+<img src="https://github.com/mnegrean/TribulIT/blob/master/images/intellij-shortcuts/ctrl-f12.jpg" alt="Ctrl f12">
+</p>
+
+### 11. Ctrl + Shift + E
+Displays recently edited files:
+
+<p align="center">
+<img src="https://github.com/mnegrean/TribulIT/blob/master/images/intellij-shortcuts/ctrl-shift-e.jpg" alt="Ctrl Shift E">
+</p>
 
 
-2. Ctrl + N
+### 12. Ctrl + Alt + ←
+Intellij reminds the navigation we perform inside files (or between different files). This shortcut takes us back to former positions of the cursor. In analogy, `Ctrl + Alt + →` helps us navigate forward. This functionality can be used exactly like the browser back/forward buttons.
 
-Caută și deschide rapid o clasă din proiect.
+### 13. Ctrl + B
+Navigates to the declaration of the method or variable that the cursor touches. In case there is an overridden method from an interface and we use this shortcut, we will be taken to the interface method declaration. If we need to navigate to an actual implementation we will use `Ctrl + Alt + B`. A pop-up will appear and we can select the implementation we want to navigate to:
 
-3. Ctrl + Shift + N
+<p align="center">
+<img src="https://github.com/mnegrean/TribulIT/blob/master/images/intellij-shortcuts/ctrl-alt-b.jpg" alt="Ctrl Alt B">
+</p>
 
-Caută și deschide rapid orice fișier din proiect (nu doar clase)
+These were some of the Intellij shortcuts that I use most. Of course, there are many more useful shortcuts that I have omitted (`Ctrl + W` for instance; have a look). As I have already stated as the beginning of the article, I recommend using the Key Promoter plugin in order to learn as many shortcuts as possible and to use Intellij at maximum capacity. 
 
-4. Alt + Enter
-
-Arată lista de acțiuni posibile pe care Intellij le poate face. De exemplu, dacă folosim o clasă care nu a fost importată, această scurtătură ne va afișa opțiunea de a importa clasa automat. Sau, dacă apelăm o metodă care încă nu a fost creată putem folosi această scurtătură ca să indicăm că vrem ca metoda să fie creată automat de Intellij. 
-
-5. Ctrl + Shift + F
-
-Căutare de text în tot proiectul. Poate fi customizată specificând exact locația de căutare; de asemenea, putem căuta case sensitive sau putem căuta după un regex.  
-
-6. Ctrl + D
-Duplică linia sau selecția curentă.
-7. Ctrl + W
-Șterge linia sau selecția curentă.
-8. Ctrl + P
-Afișează lista de argumente (tip + nume) pentru un apel de metodă:
-
-9. Ctrl + Q
-Afișează documentație despre variabila sau metoda pe care se află cursorul:
-
-
-
-
-10. Ctrl + f12
-Caută printre toți membrii (atribute, metode sau clase imbricate) clasei curente.
-
-
-
-
-11. Ctrl + Shift + E
-Arată fișierele editate recent:
-
-
-
-
-
-
-
-
-
-
-
-
-
-12. Ctrl + Alt + ←
-Intellij își amintește toate navigările pe care le facem în cadrul fișierelor (sau între fișiere). Această scurtătură ne duce la pozițiile precedente ale cursorului. În mod analog, Ctrl + Alt + → ne ajută să navigăm în față.
-13. Ctrl + B
-Navigare la declarația metodei sau a variabilei. În cazul în care avem o metodă suprascrisă dintr-o interfață și folosim această scurtătură, vom fi direcționați către declararea din interfață. Dacă vrem să fim direcționați către o implementare trebuie să folosim Ctrl + Alt + B. Un pop-up va apărea și vom putea selecta către ce implementare să navigăm:
-
-
-
-
-
-
-Acestea au fost scurtăturile din Intellij pe care eu le utilizez cel mai des. Bineînțeles, există foarte multe alte scurtături utile pe care le-am omis. Așa cum am spus și la începutul articolului, recomand folosirea plugin-ului Key Promoter pentru a învăța cât mai multe scurtături și pentru a folosi cât mai mult din capabilitățile Intellij Idea. Dacă ai alte scurtături pe care le folosești în mod uzual lasă un comentariu acestui articol – astfel vom putea beneficia cu toții de ele.
